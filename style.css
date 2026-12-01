@@ -392,6 +392,9 @@ code {
 .art-workout {
   background: #e9e3f1;
 }
+.art-keys {
+  background: #f6e9dc;
+}
 .app-body {
   grid-column: 1;
   grid-row: 1;

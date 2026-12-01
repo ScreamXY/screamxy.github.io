@@ -20,6 +20,11 @@
     "native_contact": "App/Sources/Settings/WerkoutLinks.swift"
   },
   {
+    "id": "hjkl",
+    "privacy": "/apps/hjkl/privacy/",
+    "native_contact": "App/HjklLinks.swift"
+  },
+  {
     "id": "mampf",
     "privacy": "https://mampf-phi.vercel.app/privacy",
     "native_contact": "apple/Mampf/Services/MampfLinks.swift"
