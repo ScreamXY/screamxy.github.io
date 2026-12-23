@@ -22,7 +22,8 @@
           is no Werkout account, analytics, advertising, tracking or developer
           server. If you choose an online service instead, your workout text is
           sent to that service: Apple's Private Cloud Compute, or OpenAI or
-          Anthropic under your own account.
+          Anthropic under your own account. Runs you record with Werkout on
+          your Apple Watch are saved to Apple Health; I never receive them.
         </p>
 
         <h2>Who is responsible</h2>
@@ -71,7 +72,7 @@
           own key does not guarantee zero retention.
         </p>
 
-        <h2>Data stored on your device</h2>
+        <h2>Data stored on your devices</h2>
         <ul>
           <li>Your settings (output device, units, reading service).</li>
           <li>
@@ -79,20 +80,82 @@
             closing the app.
           </li>
           <li>Your API keys, if you entered any, in the Keychain.</li>
+          <li>
+            On your watch: the workouts you sent to it, until you delete them
+            there, your settings, and the heart rate sensor you picked, until
+            you remove it.
+          </li>
+          <li>
+            During a run, on your watch: a recovery file with the run's
+            measurements, such as heart rate and distance, but no positions. It
+            lets Werkout continue after an interruption and is deleted once the
+            run is saved or discarded.
+          </li>
+          <li>
+            Run logs of your last five runs, on your watch and iPhone, to help
+            find faults. They hold events such as GPS states, announcements and
+            alerts, but no positions and no heart rate. Each line has its time,
+            so lap and step times can be read from them. A log leaves your
+            devices only if you share it.
+          </li>
         </ul>
         <p>
-          This data stays on your device. Deleting the app deletes your settings
-          and drafts. iOS can keep Keychain entries after an app is deleted, so
-          remove an API key with “Delete key” in Settings before you delete the
-          app.
+          I never receive this data unless you send it to me. Backups you make
+          of your devices can include it. Deleting the app from a device deletes
+          its settings, drafts, workouts and logs there. iOS can keep Keychain
+          entries after an app is deleted, so remove an API key with “Delete
+          key” in Settings before you delete the app.
         </p>
 
-        <h2>Apple Watch and Garmin</h2>
+        <h2>Werkout on Apple Watch</h2>
         <p>
-          Scheduled workouts are handed to Apple's Workout app on your paired
-          Apple Watch through Apple's WorkoutKit. Werkout does not read your
-          Health data. In Garmin mode, Werkout creates a FIT file on your
-          device; you decide where to share or copy it.
+          Werkout's watch app guides and records runs. The watch asks for your
+          permission before Werkout uses any of the following. Werkout uses this
+          data only to guide, show and record your runs. It is not sent to me or
+          to the services that read workout text, and it is not used for
+          advertising. The iPhone app does not access Apple Health.
+        </p>
+        <ul>
+          <li>
+            <strong>Read from Apple Health:</strong> heart rate, distance,
+            active energy and step count during a run, and your heart rate
+            zones. Also running power, speed, stride length, vertical
+            oscillation and ground contact time, so they are saved with the
+            workout.
+          </li>
+          <li>
+            <strong>Saved to Apple Health:</strong> each run as a workout, with
+            its steps and their names, its climb and, outdoors, its route. Also
+            your effort rating, if you give one, and the heart rate and name of
+            a connected heart rate sensor.
+          </li>
+          <li>
+            <strong>Location:</strong> outdoors only, from getting ready until
+            the end of the run, for the route, pace and climb.
+          </li>
+          <li>
+            <strong>Motion &amp; Fitness:</strong> the barometer, during outdoor
+            runs, to measure your climb.
+          </li>
+          <li>
+            <strong>Bluetooth:</strong> only if you use a heart rate sensor, to
+            find it, connect to it and read your heart rate.
+          </li>
+        </ul>
+        <p>
+          You can change these permissions at any time in the settings of your
+          Apple devices. Without permission to save workouts, the watch app
+          cannot record runs. Saved runs stay in Apple Health until you delete
+          them there. Apple Health can sync them through iCloud, depending on
+          your Apple settings.
+        </p>
+
+        <h2>Apple's Workout app and Garmin</h2>
+        <p>
+          Workouts you send to Apple's Workout app are handed over through
+          Apple's WorkoutKit. Apple's app then records the workout, not Werkout.
+          For Garmin, Werkout creates a FIT file on your device; you decide
+          where to share or copy it.
         </p>
 
         <h2>Tips</h2>
@@ -133,7 +196,8 @@
           und keinen eigenen Server. Wenn du stattdessen einen Online-Dienst
           wählst, wird dein Trainingstext an diesen Dienst gesendet: an Apples
           Private Cloud Compute oder über dein eigenes Konto an OpenAI oder
-          Anthropic.
+          Anthropic. Läufe, die du mit Werkout auf deiner Apple Watch
+          aufzeichnest, werden in Apple Health gesichert; ich erhalte sie nie.
         </p>
 
         <h2>Verantwortlich</h2>
@@ -184,7 +248,7 @@
           aufbewahren. Ein eigener Schlüssel garantiert keine sofortige Löschung.
         </p>
 
-        <h2>Daten auf deinem Gerät</h2>
+        <h2>Daten auf deinen Geräten</h2>
         <ul>
           <li>
             Deine Einstellungen (Ausgabegerät, Einheiten, Dienst zum Auswerten).
@@ -197,21 +261,87 @@
             Deine API-Schlüssel, falls du welche eingegeben hast, im
             Schlüsselbund.
           </li>
+          <li>
+            Auf deiner Uhr: die Workouts, die du an sie gesendet hast, bis du sie
+            dort löschst, deine Einstellungen und der gewählte
+            Herzfrequenzsensor, bis du ihn entfernst.
+          </li>
+          <li>
+            Während eines Laufs auf deiner Uhr: eine Sicherungsdatei mit den
+            Messwerten des Laufs, etwa Herzfrequenz und Distanz, aber ohne
+            Positionen. Damit kann Werkout nach einem Unterbruch weitermachen.
+            Sie wird gelöscht, sobald der Lauf gesichert oder verworfen ist.
+          </li>
+          <li>
+            Lauf-Protokolle deiner letzten fünf Läufe, auf Uhr und iPhone, damit
+            sich Fehler finden lassen. Sie enthalten Ereignisse wie GPS-Zustände,
+            Ansagen und Alerts, aber keine Positionen und keine Herzfrequenz.
+            Jede Zeile hat ihre Zeit, darum lassen sich Runden- und Schrittzeiten
+            daraus ablesen. Ein Protokoll verlässt deine Geräte nur, wenn du es
+            teilst.
+          </li>
         </ul>
         <p>
-          Diese Daten bleiben auf deinem Gerät. Wenn du die App löschst, werden
-          deine Einstellungen und Entwürfe gelöscht. iOS kann Einträge im
-          Schlüsselbund nach dem Löschen einer App behalten. Entferne einen
-          API-Schlüssel darum mit «Schlüssel löschen» in den Einstellungen, bevor
-          du die App löschst.
+          Ich erhalte diese Daten nie, ausser du schickst sie mir. Backups deiner
+          Geräte können sie enthalten. Wenn du die App auf einem Gerät löschst,
+          werden dort ihre Einstellungen, Entwürfe, Workouts und Protokolle
+          gelöscht. iOS kann Einträge im Schlüsselbund nach dem Löschen einer App
+          behalten. Entferne einen API-Schlüssel darum mit «Schlüssel löschen» in
+          den Einstellungen, bevor du die App löschst.
         </p>
 
-        <h2>Apple Watch und Garmin</h2>
+        <h2>Werkout auf der Apple Watch</h2>
         <p>
-          Eingeplante Workouts übergibt Werkout über Apples WorkoutKit an die
-          Workout-App deiner gekoppelten Apple Watch. Werkout liest keine
-          Health-Daten. Im Garmin-Modus erstellt Werkout eine FIT-Datei auf
-          deinem Gerät; du entscheidest, wohin du sie teilst oder kopierst.
+          Die Watch-App von Werkout führt dich durch Läufe und zeichnet sie auf.
+          Die Uhr fragt dich um Erlaubnis, bevor Werkout etwas davon verwendet.
+          Werkout nutzt diese Daten nur, um deine Läufe zu führen, anzuzeigen und
+          aufzuzeichnen. Sie werden weder an mich noch an die Dienste zum
+          Auswerten von Trainingstext gesendet und nicht für Werbung verwendet.
+          Die iPhone-App greift nicht auf Apple Health zu.
+        </p>
+        <ul>
+          <li>
+            <strong>Aus Apple Health gelesen:</strong> Herzfrequenz, Distanz,
+            aktive Energie und Schrittzahl während eines Laufs sowie deine
+            Herzfrequenzzonen. Ausserdem Laufleistung, Laufgeschwindigkeit,
+            Schrittlänge, vertikale Bewegung und Bodenkontaktzeit, damit sie mit
+            dem Workout gesichert werden.
+          </li>
+          <li>
+            <strong>In Apple Health gesichert:</strong> jeder Lauf als Workout,
+            mit seinen Schritten und ihren Namen, dem Anstieg und draussen der
+            Route. Ausserdem deine Bewertung der Anstrengung, falls du eine
+            abgibst, sowie Herzfrequenz und Name eines verbundenen
+            Herzfrequenzsensors.
+          </li>
+          <li>
+            <strong>Standort:</strong> nur draussen, vom Bereitmachen bis zum
+            Ende des Laufs, für Route, Pace und Anstieg.
+          </li>
+          <li>
+            <strong>Bewegung &amp; Fitness:</strong> das Barometer bei Läufen
+            draussen, um deinen Anstieg zu messen.
+          </li>
+          <li>
+            <strong>Bluetooth:</strong> nur wenn du einen Herzfrequenzsensor
+            verwendest, um ihn zu finden, zu verbinden und deine Herzfrequenz zu
+            lesen.
+          </li>
+        </ul>
+        <p>
+          Du kannst diese Berechtigungen jederzeit in den Einstellungen deiner
+          Apple-Geräte ändern. Ohne die Erlaubnis, Workouts zu sichern, kann die
+          Watch-App keine Läufe aufzeichnen. Gesicherte Läufe bleiben in Apple
+          Health, bis du sie dort löschst. Je nach deinen Apple-Einstellungen
+          kann Apple Health sie über iCloud synchronisieren.
+        </p>
+
+        <h2>Apples Workout-App und Garmin</h2>
+        <p>
+          Workouts, die du an Apples Workout-App sendest, übergibt Werkout über
+          Apples WorkoutKit. Dann zeichnet Apples App das Workout auf, nicht
+          Werkout. Für Garmin erstellt Werkout eine FIT-Datei auf deinem Gerät;
+          du entscheidest, wohin du sie teilst oder kopierst.
         </p>
 
         <h2>Trinkgeld</h2>

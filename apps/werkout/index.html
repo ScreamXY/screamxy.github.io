@@ -20,7 +20,8 @@
         <h1>Werkout</h1>
         <p>
           Turn workout text into a structured workout for your Apple Watch or
-          Garmin watch.
+          Garmin watch. On Apple Watch, use Apple's Workout app or let Werkout
+          guide and record your run.
         </p>
         <p>
           Questions, bugs or a plan Werkout reads wrongly? Write to
@@ -34,8 +35,19 @@
           Plans written one step per line, like the examples, are read on every
           device. Free-form text needs Apple Intelligence (iPhone 15 Pro or
           later, or an iPad with M1 or A17 Pro or later, turned on in Settings →
-          Apple Intelligence &amp; Siri) or your own OpenAI or Anthropic API
-          key. Importing FIT and JSON files works everywhere.
+          Apple Intelligence &amp; Siri) or an online service you choose in
+          Werkout's settings: OpenAI or Anthropic with your own API key, or
+          Apple's Private Cloud Compute. Importing FIT files and pasting workout
+          JSON work everywhere.
+        </p>
+
+        <h3>What is Private Cloud Compute?</h3>
+        <p>
+          Apple's AI model on Apple's servers. You need no API key, but iOS or
+          iPadOS 27 or later, a device that supports it and an internet
+          connection. Apple limits how many requests you can make per day. Your
+          workout text is sent to Apple only if you choose this service; see the
+          <a href="privacy/">privacy policy</a>.
         </p>
 
         <h3>My plan was read wrongly.</h3>
@@ -47,15 +59,41 @@
 
         <h3>The watch shows miles, I chose kilometres.</h3>
         <p>
-          The workout display follows the watch's own units: on the iPhone, open
+          Apple's Workout app follows the watch's own units: on the iPhone, open
           the Watch app → Workout → Units of Measure. WorkoutKit offers apps no
-          way to change it.
+          way to change it. Werkout's own watch app uses the units you chose in
+          Werkout.
         </p>
 
         <h3>Where is my scheduled workout?</h3>
         <p>
-          In the Workout app on your Apple Watch. The <code>werk/o</code> prefix
-          marks workouts Werkout sent.
+          In the app you sent it to: Apple's Workout app or Werkout on your
+          Apple Watch. The <code>werk/o</code> prefix marks workouts Werkout
+          sent, unless you switched it off.
+        </p>
+
+        <h3>How do I run with Werkout on my Apple Watch?</h3>
+        <p>
+          On the review screen, send the workout to the Werkout watch app, then
+          open Werkout on your watch and start it. You can also start a run,
+          trail run or indoor run there without a plan. Werkout guides running
+          workouts only; send other sports to Apple's Workout app.
+        </p>
+
+        <h3>Why does the watch app ask for Health, location and motion?</h3>
+        <p>
+          To save your run to Apple Health and show your heart rate, distance
+          and pace. Outdoors it also records the route and measures your climb.
+          Without permission to save workouts, it cannot record a run. The
+          <a href="privacy/">privacy policy</a> lists everything it reads and
+          saves.
+        </p>
+
+        <h3>Can I use a Bluetooth heart rate sensor?</h3>
+        <p>
+          Yes. Before you start a run, tap the heart rate on the watch and pick
+          your sensor. Wear it so it wakes up. A Garmin watch must be set to
+          broadcast its heart rate.
         </p>
 
         <h3>Can I use Werkout on iPad?</h3>
@@ -80,7 +118,8 @@
         <h1>Werkout</h1>
         <p>
           Mach aus einem Trainingstext ein strukturiertes Workout für deine
-          Apple Watch oder Garmin-Uhr.
+          Apple Watch oder Garmin-Uhr. Auf der Apple Watch nutzt du Apples
+          Workout-App oder lässt Werkout deinen Lauf führen und aufzeichnen.
         </p>
         <p>
           Fragen, Fehler oder ein Plan, den Werkout falsch liest? Schreib an
@@ -97,8 +136,20 @@
           auf jedem Gerät aus. Freier Text braucht Apple Intelligence (iPhone 15
           Pro oder neuer oder ein iPad mit M1 oder A17 Pro oder neuer,
           aktiviert unter Einstellungen → Apple Intelligence &amp; Siri) oder
-          deinen eigenen API-Schlüssel von OpenAI oder Anthropic. FIT- und
-          JSON-Dateien lassen sich überall importieren.
+          einen Online-Dienst, den du in den Einstellungen von Werkout wählst:
+          OpenAI oder Anthropic mit deinem eigenen API-Schlüssel oder Apples
+          Private Cloud Compute. FIT-Dateien importieren und Workout-JSON
+          einfügen geht überall.
+        </p>
+
+        <h3>Was ist Private Cloud Compute?</h3>
+        <p>
+          Apples KI-Modell auf Servern von Apple. Du brauchst keinen
+          API-Schlüssel, aber iOS oder iPadOS 27 oder neuer, ein Gerät, das den
+          Dienst unterstützt, und eine Internetverbindung. Apple begrenzt die
+          Anzahl Anfragen pro Tag. Dein Trainingstext geht nur an Apple, wenn du
+          diesen Dienst wählst; mehr dazu in der
+          <a href="privacy/#de">Datenschutzerklärung</a>.
         </p>
 
         <h3>Mein Plan wurde falsch gelesen.</h3>
@@ -111,15 +162,45 @@
 
         <h3>Die Uhr zeigt Meilen, ich habe Kilometer gewählt.</h3>
         <p>
-          Die Workout-Anzeige folgt den Einheiten der Uhr: auf dem iPhone in der
+          Apples Workout-App folgt den Einheiten der Uhr: auf dem iPhone in der
           Watch-App → Training → Masseinheiten. WorkoutKit bietet Apps keinen
-          Weg, das zu ändern.
+          Weg, das zu ändern. Die Watch-App von Werkout nutzt die Einheiten, die
+          du in Werkout gewählt hast.
         </p>
 
         <h3>Wo ist mein eingeplantes Workout?</h3>
         <p>
-          In der Workout-App auf deiner Apple Watch. Das Präfix
-          <code>werk/o</code> markiert Workouts von Werkout.
+          In der App, an die du es gesendet hast: Apples Workout-App oder
+          Werkout auf deiner Apple Watch. Das Präfix <code>werk/o</code> markiert
+          Workouts von Werkout, ausser du hast es ausgeschaltet.
+        </p>
+
+        <h3>Wie laufe ich mit Werkout auf der Apple Watch?</h3>
+        <p>
+          Sende das Workout in der Prüfansicht an die Werkout-Watch-App, öffne
+          dann Werkout auf der Uhr und starte es. Du kannst dort auch ohne Plan
+          einen Lauf, einen Traillauf oder einen Lauf drinnen starten. Werkout
+          führt nur Lauf-Workouts; andere Sportarten sendest du an Apples
+          Workout-App.
+        </p>
+
+        <h3>
+          Warum fragt die Watch-App nach Health, Standort und Bewegung?
+        </h3>
+        <p>
+          Um deinen Lauf in Apple Health zu sichern und Herzfrequenz, Distanz und
+          Pace anzuzeigen. Draussen zeichnet sie auch die Route auf und misst
+          deinen Anstieg. Ohne die Erlaubnis, Workouts zu sichern, kann sie
+          keinen Lauf aufzeichnen. Die
+          <a href="privacy/#de">Datenschutzerklärung</a> nennt alles, was sie
+          liest und sichert.
+        </p>
+
+        <h3>Kann ich einen Bluetooth-Herzfrequenzsensor verwenden?</h3>
+        <p>
+          Ja. Tippe vor dem Start eines Laufs auf der Uhr auf die Herzfrequenz
+          und wähle deinen Sensor. Trag ihn, damit er aufwacht. Bei einer
+          Garmin-Uhr muss das Senden der Herzfrequenz eingeschaltet sein.
         </p>
 
         <h3>Kann ich Werkout auf dem iPad verwenden?</h3>
