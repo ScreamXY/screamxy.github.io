@@ -12,7 +12,10 @@ checks `main` and publishes it to GitHub Pages without the internal files.
 | `apps/<app>/privacy/`                 | Privacy policy (App Store Connect "Privacy Policy URL")     |
 | `legal/`                              | Legal notice / Impressum                                    |
 | `privacy/`                            | Privacy notice for this site itself                         |
-| `scripts/check.py`                    | Link, contact, head and date check; run before publishing   |
+| `security/`                           | How to report a security issue                              |
+| `404.html`                            | Page GitHub Pages shows for unknown paths                   |
+| `apps.json`                           | App inventory that `scripts/check.py` reads                 |
+| `scripts/check.py`                    | Link, anchor, contact, head and date check                  |
 | `fonts/`                              | Signika, self-hosted (SIL OFL); no fonts from third parties |
 | `favicon.svg`                         | Site icon: `<!>`, a scream in code brackets (screamcode)    |
 | `favicon.ico`, `apple-touch-icon.png` | Rendered from `favicon.svg` by `scripts/make_icons.py`      |

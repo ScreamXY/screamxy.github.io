@@ -152,7 +152,7 @@ or deployment. Report publication and live execution separately.
 
 ## App inventory
 
-`apps.json` tracks the seven app slugs, public privacy URLs and native contact files.
+`apps.json` tracks the app slugs, public privacy URLs and native contact files.
 `python3 -I scripts/check.py` validates portal coverage, local links and contact text.
 With sibling repositories checked out, `python3 -I scripts/check.py --workspace`
 also checks native contact sources, agent redirects and security contacts.
