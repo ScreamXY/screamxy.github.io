@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks the portal before publishing.
 
-- Every internal link resolves to a file in this repository.
+- Every internal link resolves to a file in this repository, and its #anchor to
+  an id on that page.
 - Every mailto: link uses CONTACT_EMAIL, and every page outside the start and
   404 pages names it, so changing the address is one edit here plus a grep.
 - Every page has the shared head: viewport and /style.css.
@@ -9,6 +10,7 @@
 - No path served by another repository's GitHub Pages exists here.
 - The app inventory has support/privacy links on the portal.
 - With --workspace, sibling repositories have native contacts and agent/security files.
+  In a git worktree, the siblings are the ones next to the main checkout.
 
 Usage: python3 -I scripts/check.py [--workspace]
 """
@@ -16,11 +18,15 @@ Usage: python3 -I scripts/check.py [--workspace]
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT_EMAIL = 'screamcode@gmail.com'
+# Fixed name for messages: a git worktree's folder can have any name.
+PORTAL = 'screamxy.github.io'
 CLAUDE_REDIRECT = 'See @AGENTS.md for monorepo documentation and guidelines.'
 # Served by other repositories' GitHub Pages under the same domain.
 EXTERNAL_PATHS = ('/heischwumm/', '/kingscup/')
@@ -48,10 +54,20 @@ def check_inventory(apps: list[App]) -> list[str]:
     return problems
 
 
+def workspace_dir() -> Path:
+    """The folder with the sibling repositories, also when run from a git worktree."""
+    git_dir = subprocess.run(
+        ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    return Path(git_dir).parent.parent
+
+
 def check_workspace(apps: list[App]) -> list[str]:
     problems = []
-    for name in [str(app['id']) for app in apps] + [ROOT.name]:
-        repo = ROOT.parent / name
+    workspace = workspace_dir()
+    repos = {str(app['id']): workspace / str(app['id']) for app in apps} | {PORTAL: ROOT}
+    for name, repo in repos.items():
         for filename in ('AGENTS.md', 'CLAUDE.md', 'SECURITY.md'):
             if not (repo / filename).is_file():
                 problems.append(f'{name}: missing {filename}')
@@ -65,7 +81,7 @@ def check_workspace(apps: list[App]) -> list[str]:
             problems.append(f'{name}: no Actions workflows')
     for app in apps:
         if app['native_contact']:
-            source = ROOT.parent / str(app['id']) / app['native_contact']
+            source = repos[str(app['id'])] / app['native_contact']
             if not source.is_file() or CONTACT_EMAIL not in read(source):
                 problems.append(f'{app["id"]}: missing native contact address')
     return problems
@@ -89,16 +105,16 @@ def check_page(page: Path) -> list[str]:
         problems.append(f"{rel}: no 'last updated' line")
 
     for href in re.findall(r'href="([^"]+)"', text):
-        if href.startswith(('http://', 'https://', 'mailto:', '#')):
+        url = urlsplit(urljoin(f'/{rel}', href))
+        if url.scheme or url.netloc or url.path.startswith(EXTERNAL_PATHS):
             continue
-        path = href.split('#')[0]
-        if path.startswith(EXTERNAL_PATHS):
-            continue
-        target = ROOT / path.lstrip('/') if path.startswith('/') else page.parent / path
-        if path.endswith('/'):
+        target = ROOT / url.path.lstrip('/')
+        if url.path.endswith('/'):
             target = target / 'index.html'
-        if not target.exists():
+        if not target.is_file():
             problems.append(f'{rel}: broken link {href}')
+        elif url.fragment and f' id="{url.fragment}"' not in read(target):
+            problems.append(f'{rel}: broken anchor {href}')
     return problems
 
 
