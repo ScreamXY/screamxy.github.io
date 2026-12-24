@@ -44,6 +44,8 @@ Current draft handoff: [20 October 2026 preparation](RELEASE-PREPARATION-2026-10
   and [internal-only build restrictions](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/).
 - Xcode Cloud uses its own build number and ignores `CURRENT_PROJECT_VERSION`. After a manual
   Organizer upload, raise the next build number in the product's Xcode Cloud settings.
+- After Apple approves a version, raise `MARKETING_VERSION` before the next push to `main`. Apple
+  accepts no new builds for an approved version, and the Xcode Cloud run fails.
 - `ci_scripts/ci_post_xcodebuild.sh` writes the TestFlight "What to Test" notes from the recent
   commit subjects. The committed, drift-checked Xcode project is what Xcode Cloud builds.
 - Xcode Cloud compute comes from the Developer Program's monthly allowance; only `main`
